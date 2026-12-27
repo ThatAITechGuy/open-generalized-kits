@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Text Case Converter & Formatter Tool",
+  "version": "1.0.0",
+  "description": "Convert text case instantly: UPPERCASE, lowercase, Title Case, camelCase, snake_case, and 30+ transforms. Right-click or shortcut.",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "storage",
+    "notifications",
+    "clipboardWrite",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/transforms.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "default_locale": "en",
+  "commands": {
+    "transform-uppercase": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+U"
+      },
+      "description": "Transform to UPPERCASE"
+    },
+    "transform-lowercase": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L"
+      },
+      "description": "Transform to lowercase"
+    }
+  }
+}

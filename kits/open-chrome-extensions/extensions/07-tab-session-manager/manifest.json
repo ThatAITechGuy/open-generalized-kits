@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Manager - Save & Restore Tab Sessions",
+  "version": "1.0.0",
+  "description": "Save open tabs as sessions and restore them with one click. Auto-save protects against crashes. Search, group, and manage all tabs.",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "sidePanel",
+    "notifications"
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [],
+  "side_panel": {
+    "default_path": "src/sidepanel.html"
+  },
+  "default_locale": "en",
+  "commands": {
+    "save-session": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S"
+      },
+      "description": "Save current tabs as session"
+    },
+    "open-side-panel": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+T"
+      },
+      "description": "Open session manager panel"
+    }
+  }
+}

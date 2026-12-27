@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Feed Detox</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Social Feed Detox</h1>
+      <div class="status-pill" id="status-pill">
+        <span class="status-dot"></span>
+        <span class="status-text">Active</span>
+      </div>
+    </header>
+
+    <!-- ===== PLATFORM TOGGLES ===== -->
+    <div class="section">
+      <h3>Platforms</h3>
+      <div class="platform-list" id="platform-list">
+        <div class="platform-row" data-platform="youtube">
+          <span class="platform-icon">&#9654;&#65039;</span>
+          <span class="platform-name">YouTube</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-youtube" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="platform-row" data-platform="twitter">
+          <span class="platform-icon">&#120143;</span>
+          <span class="platform-name">Twitter / X</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-twitter" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="platform-row premium-row" data-platform="facebook">
+          <span class="platform-icon">&#128272;</span>
+          <span class="platform-name">Facebook</span>
+          <span class="pro-badge">PRO</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-facebook">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="platform-row premium-row" data-platform="reddit">
+          <span class="platform-icon">&#128172;</span>
+          <span class="platform-name">Reddit</span>
+          <span class="pro-badge">PRO</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-reddit">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="platform-row premium-row" data-platform="instagram">
+          <span class="platform-icon">&#128247;</span>
+          <span class="platform-name">Instagram</span>
+          <span class="pro-badge">PRO</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-instagram">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="platform-row premium-row" data-platform="linkedin">
+          <span class="platform-icon">&#128188;</span>
+          <span class="platform-name">LinkedIn</span>
+          <span class="pro-badge">PRO</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggle-linkedin">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCHEDULE ===== -->
+    <div class="section" id="schedule-section">
+      <h3>
+        Schedule
+        <span class="premium-badge">PRO</span>
+      </h3>
+      <div class="schedule-card" id="schedule-card">
+        <div class="schedule-toggle-row">
+          <span>Enable schedule</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="schedule-enabled">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="schedule-details" id="schedule-details">
+          <div class="schedule-time-row">
+            <div class="time-field">
+              <label for="schedule-start">Start</label>
+              <input type="time" id="schedule-start" value="09:00">
+            </div>
+            <span class="time-separator">to</span>
+            <div class="time-field">
+              <label for="schedule-end">End</label>
+              <input type="time" id="schedule-end" value="17:00">
+            </div>
+          </div>
+          <div class="schedule-days" id="schedule-days">
+            <label class="day-check"><input type="checkbox" value="monday" checked><span>M</span></label>
+            <label class="day-check"><input type="checkbox" value="tuesday" checked><span>T</span></label>
+            <label class="day-check"><input type="checkbox" value="wednesday" checked><span>W</span></label>
+            <label class="day-check"><input type="checkbox" value="thursday" checked><span>T</span></label>
+            <label class="day-check"><input type="checkbox" value="friday" checked><span>F</span></label>
+            <label class="day-check"><input type="checkbox" value="saturday"><span>S</span></label>
+            <label class="day-check"><input type="checkbox" value="sunday"><span>S</span></label>
+          </div>
+          <p class="schedule-hint">Feeds are hidden during scheduled hours</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== STATS ===== -->
+    <div class="section" id="stats-section">
+      <h3>
+        Detox Stats
+        <span class="premium-badge">PRO</span>
+      </h3>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-time-saved">0 min</div>
+          <div class="stat-label">Time saved today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-pages-cleaned">0</div>
+          <div class="stat-label">Pages cleaned today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-total-time">0 hr</div>
+          <div class="stat-label">Total time saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-streak">0</div>
+          <div class="stat-label">Day streak</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock all 6 platforms, scheduling, and stats for <strong>$2.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Focus Timer</span>
+        <span class="more-desc">Pomodoro timer with site blocker</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Page Change Monitor</span>
+        <span class="more-desc">Get alerts when webpages change</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Monitor</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Page Monitor</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="pages">Pages</button>
+        <button class="tab" data-tab="history">History</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- ===== PAGES TAB ===== -->
+    <div id="tab-pages" class="tab-content active">
+      <!-- Add Page Form -->
+      <div class="add-form">
+        <div class="form-row">
+          <input type="text" id="add-url" placeholder="https://example.com/page" spellcheck="false">
+          <button id="add-current-btn" title="Use current tab URL">Tab</button>
+        </div>
+        <div class="form-row">
+          <input type="text" id="add-title" placeholder="Page name (optional)">
+        </div>
+        <div class="form-row">
+          <input type="text" id="add-selector" placeholder="CSS selector (optional)" spellcheck="false">
+          <button id="pick-element-btn" title="Pick element from page">Pick</button>
+        </div>
+        <div class="form-row">
+          <input type="text" id="add-keyword" placeholder="Keyword filter (optional)">
+        </div>
+        <button id="add-page-btn" class="primary-btn">+ Add Page</button>
+      </div>
+
+      <!-- Monitored Pages List -->
+      <div id="pages-list" class="pages-list">
+        <div class="empty-state">No pages monitored yet</div>
+      </div>
+
+      <div class="page-actions">
+        <button id="check-all-btn" class="action-btn">Check All Now</button>
+      </div>
+    </div>
+
+    <!-- ===== HISTORY TAB ===== -->
+    <div id="tab-history" class="tab-content">
+      <div class="history-header">
+        <p class="tab-desc">Recent changes detected</p>
+        <button id="clear-history-btn" class="text-btn">Clear All</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="empty-state">No changes detected yet</div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div id="tab-settings" class="tab-content">
+      <div class="setting-group">
+        <label>Check interval</label>
+        <div class="interval-row">
+          <select id="check-interval">
+            <option value="30">Every 30 minutes</option>
+            <option value="60">Every 1 hour</option>
+            <option value="120">Every 2 hours</option>
+            <option value="360">Every 6 hours</option>
+            <option value="720">Every 12 hours</option>
+            <option value="1440">Every 24 hours</option>
+            <option value="5" class="premium-opt">Every 5 minutes (PRO)</option>
+            <option value="1" class="premium-opt">Every 1 minute (PRO)</option>
+          </select>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Notifications</label>
+        <div class="toggle-row">
+          <span>Desktop notifications</span>
+          <input type="checkbox" id="notify-enabled" checked>
+        </div>
+        <div class="toggle-row">
+          <span>Badge count</span>
+          <input type="checkbox" id="badge-enabled" checked>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Data</label>
+        <button id="export-btn" class="action-btn">Export All Data (JSON)</button>
+      </div>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock unlimited pages, 1-min intervals, and full history for <strong>$4.99</strong> (one-time)</p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+ </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Bookmark Manager</span>
+        <span class="more-desc">Find duplicates, check dead links</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Blog SEO Analyzer</span>
+        <span class="more-desc">SEO scores for your blog posts</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

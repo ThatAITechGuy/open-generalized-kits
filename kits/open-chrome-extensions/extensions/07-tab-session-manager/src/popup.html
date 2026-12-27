@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Session Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Session Manager</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="sessions">Sessions</button>
+        <button class="tab" data-tab="current">Current</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- ===== SESSIONS TAB ===== -->
+    <div id="tab-sessions" class="tab-content active">
+      <button id="save-session-btn" class="primary-btn">+ Save Current Session</button>
+      <div class="session-name-row hidden" id="save-name-row">
+        <input type="text" id="save-name-input" placeholder="Session name (optional)">
+        <button id="save-name-confirm">Save</button>
+        <button id="save-name-cancel">Cancel</button>
+      </div>
+      <div id="sessions-list" class="sessions-list">
+        <div class="empty-state">No saved sessions yet</div>
+      </div>
+    </div>
+
+    <!-- ===== CURRENT TAB ===== -->
+    <div id="tab-current" class="tab-content">
+      <button id="save-current-btn" class="primary-btn">Save as Session</button>
+      <div id="current-windows" class="current-windows">
+        <div class="empty-state">Loading current tabs...</div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div id="tab-settings" class="tab-content">
+      <div class="setting-group">
+        <label>Auto-Save</label>
+        <div class="toggle-row">
+          <span>Enable auto-save</span>
+          <input type="checkbox" id="auto-save-toggle">
+        </div>
+        <div class="toggle-row premium-label">
+          <span class="small-note">Auto-save protects against crashes (PRO)</span>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Auto-Save Interval</label>
+        <div class="interval-row">
+          <select id="auto-save-interval">
+            <option value="5">Every 5 minutes</option>
+            <option value="10">Every 10 minutes</option>
+            <option value="15">Every 15 minutes</option>
+            <option value="30">Every 30 minutes</option>
+            <option value="60">Every 60 minutes</option>
+          </select>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Max Sessions</label>
+        <div class="interval-row">
+          <select id="max-sessions">
+            <option value="10">Keep 10 sessions</option>
+            <option value="25">Keep 25 sessions</option>
+            <option value="50">Keep 50 sessions</option>
+            <option value="100">Keep 100 sessions</option>
+            <option value="0">Unlimited</option>
+          </select>
+        </div>
+      </div>
+      <div class="setting-group">
+        <label>Data</label>
+        <button id="export-btn" class="action-btn">Export Sessions (JSON)</button>
+      </div>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock unlimited sessions, auto-save, and tab group support for <strong>$3.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Bookmark Manager</span>
+        <span class="more-desc">Find duplicates, check dead links</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Quick Notes</span>
+        <span class="more-desc">Sticky notes for any website</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "JSON Viewer Formatter & Editor - Beautifier",
+    "description": "The name of the extension"
+  },
+  "appDescription": {
+    "message": "Auto-format JSON in browser with syntax highlighting. Tree view, search, copy paths, collapse/expand. JSON beautifier & editor.",
+    "description": "The description of the extension"
+  }
+}

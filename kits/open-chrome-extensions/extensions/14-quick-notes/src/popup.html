@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Notes</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Quick Notes</h1>
+      <button id="dark-toggle" class="dark-toggle" title="Toggle dark mode">&#9789;</button>
+      <div class="tabs">
+        <button class="tab active" data-tab="notes">Notes</button>
+        <button class="tab" data-tab="site">Site Notes</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- ===== NOTES TAB ===== -->
+    <div id="tab-notes" class="tab-content active">
+      <div class="notepad-section">
+        <h3>Global Notepad</h3>
+        <textarea id="global-notepad" placeholder="Type your notes here... (auto-saves)" rows="4" spellcheck="true"></textarea>
+        <div class="notepad-status">
+          <span id="notepad-status">Ready</span>
+          <button id="preview-toggle" class="text-btn preview-btn">Preview</button>
+        </div>
+        <div id="markdown-preview" class="markdown-preview hidden"></div>
+      </div>
+
+      <div class="notes-header">
+        <h3>Saved Notes</h3>
+        <button id="add-note-btn" class="add-btn">+ New Note</button>
+      </div>
+      <div id="notes-list" class="notes-list">
+        <div class="notes-empty">No notes yet. Click "+ New Note" to get started.</div>
+      </div>
+      <div id="notes-limit" class="notes-limit hidden">
+        <span>Free: 5 notes max</span>
+      </div>
+    </div>
+
+    <!-- ===== SITE NOTES TAB ===== -->
+    <div id="tab-site" class="tab-content">
+      <div class="site-header">
+        <h3 id="site-hostname">Site Notes</h3>
+        <button id="add-site-note-btn" class="add-btn">+ Add Note for This Site</button>
+      </div>
+      <div id="site-notes-list" class="notes-list">
+        <div class="notes-empty">No notes for this site yet.</div>
+      </div>
+      <div id="site-locked" class="feature-locked hidden">
+        <p>Site-specific notes require PRO</p>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div id="tab-settings" class="tab-content">
+      <h3>Preferences</h3>
+
+      <div class="setting-row">
+        <label for="default-color">Default Note Color</label>
+        <select id="default-color">
+          <option value="yellow">Yellow</option>
+          <option value="blue">Blue</option>
+          <option value="green">Green</option>
+          <option value="pink">Pink</option>
+          <option value="purple">Purple</option>
+        </select>
+      </div>
+
+      <div class="setting-row">
+        <label for="auto-save-interval">Auto-save Interval</label>
+        <select id="auto-save-interval">
+          <option value="1000">1 second</option>
+          <option value="2000">2 seconds</option>
+          <option value="5000">5 seconds</option>
+          <option value="10000">10 seconds</option>
+        </select>
+      </div>
+
+      <h3>Data</h3>
+
+      <div class="setting-actions">
+        <button id="export-btn" class="setting-btn">Export All Notes (JSON)</button>
+        <button id="import-btn" class="setting-btn">Import Notes (JSON)</button>
+        <input type="file" id="import-file" accept=".json" class="hidden">
+      </div>
+
+      <div class="setting-actions">
+        <button id="delete-all-btn" class="setting-btn danger">Delete All Notes</button>
+      </div>
+
+      <h3>About</h3>
+      <p class="about-text">Quick Notes v1.0.0 — Sticky notes per-site + global notepad with markdown support.</p>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock unlimited notes, site notes, colors, markdown preview &amp; export for <strong>$2.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Clipboard History</span>
+        <span class="more-desc">Never lose copied text again</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Email Template Manager</span>
+        <span class="more-desc">Email templates for Gmail & Outlook</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

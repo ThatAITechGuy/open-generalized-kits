@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Timer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Focus Timer</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="timer">Timer</button>
+        <button class="tab" data-tab="stats">Stats</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- ===== TIMER TAB ===== -->
+    <div id="tab-timer" class="tab-content active">
+      <div class="timer-display">
+        <div class="mode-indicator" id="mode-indicator">READY</div>
+        <div class="time" id="timer-time">25:00</div>
+        <div class="session-counter" id="session-counter">Session 0 today</div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="start-btn" class="control-btn primary">Start Focus</button>
+        <button id="pause-btn" class="control-btn" disabled>Pause</button>
+        <button id="reset-btn" class="control-btn">Reset</button>
+      </div>
+
+      <div class="quick-durations" id="quick-durations">
+        <span class="quick-label">Duration:</span>
+        <button class="duration-btn active" data-minutes="25">25m</button>
+        <button class="duration-btn locked" data-minutes="45">45m</button>
+        <button class="duration-btn locked" data-minutes="60">60m</button>
+      </div>
+    </div>
+
+    <!-- ===== STATS TAB ===== -->
+    <div id="tab-stats" class="tab-content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="stat-today">0 min</div>
+          <div class="stat-label">Today's Focus</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-streak">0 days</div>
+          <div class="stat-label">Current Streak</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="stat-sessions">0</div>
+          <div class="stat-label">Total Sessions</div>
+        </div>
+      </div>
+
+      <div class="weekly-chart" id="weekly-chart">
+        <h3>This Week</h3>
+        <div class="chart-bars" id="chart-bars">
+          <!-- bars injected by JS -->
+        </div>
+      </div>
+
+      <div class="stats-locked-overlay hidden" id="stats-locked">
+        <p>Detailed stats are a premium feature</p>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div id="tab-settings" class="tab-content">
+      <div class="setting-group">
+        <h3>Focus Duration</h3>
+        <div class="setting-options" id="focus-duration-options">
+          <button class="setting-btn active" data-value="25">25 min</button>
+          <button class="setting-btn locked" data-value="45">45 min</button>
+          <button class="setting-btn locked" data-value="60">60 min</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Break Duration</h3>
+        <div class="setting-options" id="break-duration-options">
+          <button class="setting-btn active" data-value="5">5 min</button>
+          <button class="setting-btn locked" data-value="10">10 min</button>
+          <button class="setting-btn locked" data-value="15">15 min</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <h3>Notifications</h3>
+        <label class="toggle-label">
+          <input type="checkbox" id="notify-toggle" checked>
+          <span class="toggle-text">Notify when session ends</span>
+        </label>
+      </div>
+
+      <div class="setting-group">
+        <h3>Blocked Sites</h3>
+        <div class="blocked-sites-input">
+          <input type="text" id="blocked-site-input" placeholder="e.g. reddit.com">
+          <button id="add-site-btn">Add</button>
+        </div>
+        <div class="blocked-sites-count" id="blocked-sites-count"></div>
+        <ul class="blocked-sites-list" id="blocked-sites-list">
+          <!-- injected by JS -->
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock custom durations, unlimited blocked sites, and detailed stats for <strong>$3.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Social Feed Detox</span>
+        <span class="more-desc">Hide distracting social media feeds</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Quick Notes</span>
+        <span class="more-desc">Sticky notes for any website</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

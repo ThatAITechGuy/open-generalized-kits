@@ -1,0 +1,32 @@
+[
+  {
+    "id": "offline-asset-packager",
+    "title": "Deterministic Offline Asset Packager",
+    "family": "tool",
+    "origin": "tools/packager.py",
+    "observation": "Deterministic archive creation eliminates timestamp drift so identical builds always hash identically.",
+    "first_slice": "Package reviewed files with sorted paths, normalized mtimes, and a pinned SHA-256 receipt.",
+    "acceptance": "Running the packager twice in separate directories yields identical SHA-256 checksums.",
+    "exclude": "Do not include raw credentials, local editor caches, or unreviewed build directories."
+  },
+  {
+    "id": "mv3-privacy-audit",
+    "title": "Manifest V3 Permission & Tracker Hygiene Audit",
+    "family": "skill",
+    "origin": "tools/verify_extensions.py",
+    "observation": "Automated manifest and JS checks catch unintended host permissions and syntax errors before store upload.",
+    "first_slice": "Validate manifest_version==3, scan for unexpected remote domains, and run JS syntax verification.",
+    "acceptance": "Clean bundle exits 0; injecting a forbidden host permission fails with a clear diagnostic.",
+    "exclude": "No headless browser automation required for static permission verification."
+  },
+  {
+    "id": "pbr-material-calibration",
+    "title": "Calibrated PBR Albedo & Micro-Detail Texture Pack",
+    "family": "texture",
+    "origin": "assets/pbr_pack.json",
+    "observation": "Calibrated linear albedo values prevent blown-out highlights under ACES 2.0 and AgX tonemapping.",
+    "first_slice": "Ship 4 calibrated seamless PBR channel sets with roughness/normal/cavity verification bounds.",
+    "acceptance": "All dielectric albedos remain within physically plausible [0.02..0.85] linear reflectance.",
+    "exclude": "Exclude uncalibrated raw camera JPEGs and multi-GB uncompressed video sequences."
+  }
+]

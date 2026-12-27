@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookmark Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Bookmark Manager</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="search">Search</button>
+        <button class="tab" data-tab="duplicates">Duplicates</button>
+        <button class="tab" data-tab="deadlinks">Dead Links</button>
+        <button class="tab" data-tab="stats">Stats</button>
+      </div>
+    </header>
+
+    <!-- ===== SEARCH TAB ===== -->
+    <div id="tab-search" class="tab-content active">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search bookmarks..." spellcheck="false" autofocus>
+        <div class="search-filters">
+          <select id="folder-filter">
+            <option value="">All folders</option>
+          </select>
+        </div>
+      </div>
+      <div id="search-results" class="results-list">
+        <div class="empty-state">Type to search your bookmarks</div>
+      </div>
+    </div>
+
+    <!-- ===== DUPLICATES TAB ===== -->
+    <div id="tab-duplicates" class="tab-content">
+      <div class="tab-header">
+        <p class="tab-desc">Find and remove duplicate bookmarks</p>
+        <button id="scan-dupes-btn" class="action-btn">Scan for Duplicates</button>
+      </div>
+      <div id="dupes-summary" class="dupes-summary hidden">
+        <span id="dupes-count">0 duplicate groups found</span>
+        <button id="remove-all-dupes-btn" class="danger-btn hidden">Remove All Duplicates</button>
+      </div>
+      <div id="dupes-list" class="dupes-list">
+        <div class="empty-state">Click "Scan for Duplicates" to begin</div>
+      </div>
+    </div>
+
+    <!-- ===== DEAD LINKS TAB ===== -->
+    <div id="tab-deadlinks" class="tab-content">
+      <div class="tab-header">
+        <p class="tab-desc">Detect broken bookmarks</p>
+        <button id="scan-dead-btn" class="action-btn">Scan for Dead Links</button>
+      </div>
+      <div id="dead-progress" class="progress-wrap hidden">
+        <div class="progress-bar">
+          <div id="dead-progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <span id="dead-progress-text" class="progress-text">Scanning... 0%</span>
+      </div>
+      <div id="dead-results" class="dead-list">
+        <div class="empty-state">Click "Scan for Dead Links" to check all bookmarks</div>
+      </div>
+    </div>
+
+    <!-- ===== STATS TAB ===== -->
+    <div id="tab-stats" class="tab-content">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-total">--</span>
+          <span class="stat-label">Total Bookmarks</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-folders">--</span>
+          <span class="stat-label">Folders</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-duplicates">--</span>
+          <span class="stat-label">Duplicates Found</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-dead">--</span>
+          <span class="stat-label">Dead Links Found</span>
+        </div>
+      </div>
+      <div class="stat-detail">
+        <span class="stat-detail-label">Oldest Bookmark</span>
+        <span class="stat-detail-value" id="stat-oldest">--</span>
+      </div>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock dead link checker, unlimited scans, and bulk operations for <strong>$3.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Tab Session Manager</span>
+        <span class="more-desc">Save & restore browser sessions</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Page Change Monitor</span>
+        <span class="more-desc">Get alerts when webpages change</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

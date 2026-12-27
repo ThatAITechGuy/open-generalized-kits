@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Picker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Color Picker</h1>
+      <button id="pick-btn" class="pick-btn" title="Pick a color from the page (Ctrl+Shift+P)">Pick Color</button>
+    </div>
+
+    <!-- Manual hex input -->
+    <div class="hex-input-row">
+      <input type="text" id="hex-input" placeholder="#4f46e5" maxlength="7" spellcheck="false">
+      <button id="hex-go-btn">Go</button>
+    </div>
+
+    <!-- Color swatch + values -->
+    <div id="color-preview" class="color-preview">
+      <div id="color-swatch" class="color-swatch"></div>
+      <div class="color-values">
+        <div class="color-row" data-format="hex">
+          <span class="label">HEX</span>
+          <span id="hex-value" class="value">#000000</span>
+          <button class="copy-btn" data-copy="hex">Copy</button>
+        </div>
+        <div class="color-row" data-format="rgb">
+          <span class="label">RGB</span>
+          <span id="rgb-value" class="value">rgb(0, 0, 0)</span>
+          <button class="copy-btn" data-copy="rgb">Copy</button>
+        </div>
+        <div class="color-row premium" data-format="hsl">
+          <span class="label">HSL</span>
+          <span id="hsl-value" class="value">hsl(0, 0%, 0%)</span>
+          <button class="copy-btn" data-copy="hsl">Copy</button>
+        </div>
+        <div class="color-row premium" data-format="cmyk">
+          <span class="label">CMYK</span>
+          <span id="cmyk-value" class="value">cmyk(0, 0, 0, 100)</span>
+          <button class="copy-btn" data-copy="cmyk">Copy</button>
+        </div>
+        <div class="color-row premium" data-format="tailwind">
+          <span class="label">TW</span>
+          <span id="tw-value" class="value">black</span>
+          <button class="copy-btn" data-copy="tailwind">Copy</button>
+        </div>
+        <div class="color-row premium" data-format="cssvar">
+          <span class="label">CSS</span>
+          <span id="css-value" class="value">--color-primary: #000000;</span>
+          <button class="copy-btn" data-copy="cssvar">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Palette Generation -->
+    <div class="section">
+      <h3>Generate Palette <span class="premium-badge">PRO</span></h3>
+      <div id="palette-gen" class="palette-gen">
+        <div class="palette-gen-tabs">
+          <button class="palette-gen-tab active" data-harmony="complementary">Complementary</button>
+          <button class="palette-gen-tab" data-harmony="triadic">Triadic</button>
+          <button class="palette-gen-tab" data-harmony="analogous">Analogous</button>
+          <button class="palette-gen-tab" data-harmony="split">Split-Comp</button>
+          <button class="palette-gen-tab" data-harmony="shades">Shades</button>
+        </div>
+        <div id="palette-gen-colors" class="palette-gen-colors"></div>
+        <div class="palette-gen-actions">
+          <button id="gen-save-btn">Save Palette</button>
+          <button id="gen-copy-btn">Copy All</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contrast Checker -->
+    <div class="section">
+      <h3>Contrast Checker <span class="premium-badge">PRO</span></h3>
+      <div id="contrast-checker" class="contrast-checker">
+        <div class="contrast-row">
+          <span>Foreground:</span>
+          <input type="text" id="fg-color" value="#000000" class="color-input" maxlength="7">
+          <div class="swatch-small" id="fg-swatch" style="background:#000"></div>
+        </div>
+        <div class="contrast-row">
+          <span>Background:</span>
+          <input type="text" id="bg-color" value="#FFFFFF" class="color-input" maxlength="7">
+          <div class="swatch-small" id="bg-swatch" style="background:#fff"></div>
+        </div>
+        <div id="contrast-preview" class="contrast-preview" style="background:#fff;color:#000">
+          Sample Text Preview
+        </div>
+        <div id="contrast-result" class="contrast-result">
+          <span class="ratio">21.0:1</span>
+          <span class="pass aa-pass">AA Pass</span>
+          <span class="pass aaa-pass">AAA Pass</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Colors -->
+    <div class="section">
+      <h3>Recent Colors</h3>
+      <div id="recent-colors" class="color-grid"></div>
+    </div>
+
+    <!-- Saved Palettes -->
+    <div class="section">
+      <h3>Saved Palettes <span class="premium-badge">PRO</span></h3>
+      <div id="palettes" class="palettes">
+        <div class="palettes-empty">No palettes saved</div>
+      </div>
+      <button id="save-palette-btn" class="secondary-btn">+ Save Current Color to New Palette</button>
+    </div>
+
+    <!-- Export -->
+    <div class="section">
+      <h3>Export Palette <span class="premium-badge">PRO</span></h3>
+      <div class="export-grid">
+        <button class="export-btn" data-format="css">CSS</button>
+        <button class="export-btn" data-format="scss">SCSS</button>
+        <button class="export-btn" data-format="tailwind">Tailwind</button>
+        <button class="export-btn" data-format="json">JSON</button>
+      </div>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock all formats, palettes, contrast checker, and export for <strong>$4.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Text Transformer</span>
+        <span class="more-desc">30+ text transforms in one click</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Screenshot & Annotation</span>
+        <span class="more-desc">Capture and annotate screenshots</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

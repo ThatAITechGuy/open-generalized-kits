@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Cookie Editor & Manager - View Edit Delete",
+    "description": "The name of the extension"
+  },
+  "appDescription": {
+    "message": "View, edit, and delete cookies for any site. Manage localStorage and sessionStorage. Export cookie data. Essential developer tool.",
+    "description": "The description of the extension"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Pomodoro Focus Timer & Website Blocker",
+  "version": "1.0.0",
+  "description": "Pomodoro timer with automatic website blocking. Block distracting sites during focus sessions. Track productivity with weekly stats.",
+  "permissions": [
+    "alarms",
+    "storage",
+    "notifications",
+    "declarativeNetRequest",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [],
+  "declarative_net_request": {
+    "rule_resources": []
+  },
+  "default_locale": "en",
+  "commands": {
+    "start-focus": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+F"
+      },
+      "description": "Start a focus session"
+    }
+  }
+}

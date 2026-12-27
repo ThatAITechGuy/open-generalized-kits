@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tab Session Manager</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: 100%; min-width: 280px; }
+    .container { max-width: 100%; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Session Manager</h1>
+    </header>
+
+    <button id="save-session-btn" class="primary-btn">+ Save Current Session</button>
+    <div class="session-name-row hidden" id="save-name-row">
+      <input type="text" id="save-name-input" placeholder="Session name (optional)">
+      <button id="save-name-confirm">Save</button>
+      <button id="save-name-cancel">Cancel</button>
+    </div>
+    <div id="sessions-list" class="sessions-list">
+      <div class="empty-state">No saved sessions yet</div>
+    </div>
+
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock unlimited sessions for <strong>$3.99</strong></p>
+      <button id="upgrade-btn">Upgrade</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

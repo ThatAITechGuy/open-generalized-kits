@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Tab Session Manager</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1e293b;
+    background: #f8fafc;
+    line-height: 1.6;
+  }
+  .header {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6366f1 100%);
+    color: #fff;
+    text-align: center;
+    padding: 60px 24px 48px;
+  }
+  .header-icon {
+    width: 80px; height: 80px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+  }
+  .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .header p { font-size: 18px; opacity: 0.9; max-width: 500px; margin: 0 auto; }
+  .container { max-width: 720px; margin: 0 auto; padding: 40px 24px 60px; }
+  .section { margin-bottom: 40px; }
+  .section h2 {
+    font-size: 22px; font-weight: 700; margin-bottom: 16px;
+    color: #4f46e5;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex; gap: 14px; align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+  .feature-card:hover { box-shadow: 0 4px 12px rgba(79,70,229,0.1); }
+  .feature-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    background: #eef2ff;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    color: #4f46e5;
+  }
+  .feature-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .feature-card p { font-size: 13px; color: #64748b; }
+  .steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+  }
+  .steps li {
+    counter-increment: step;
+    display: flex; align-items: flex-start; gap: 14px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px 20px;
+  }
+  .steps li::before {
+    content: counter(step);
+    min-width: 32px; height: 32px;
+    background: #4f46e5; color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+  }
+  .steps li div { flex: 1; }
+  .steps li strong { display: block; margin-bottom: 2px; }
+  .steps li span { font-size: 13px; color: #64748b; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+  }
+  th, td { padding: 12px 16px; text-align: left; font-size: 14px; }
+  th {
+    background: #f1f5f9;
+    font-weight: 600; font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;
+  }
+  td { border-top: 1px solid #e2e8f0; }
+  td:first-child { font-weight: 500; }
+  .check { color: #22c55e; font-weight: 700; }
+  .cross { color: #cbd5e1; }
+  .actions {
+    display: flex; gap: 12px; justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+  .btn-primary { background: #4f46e5; color: #fff; }
+  .btn-outline { background: #fff; color: #4f46e5; border: 2px solid #4f46e5; }
+  .btn-star { background: #f59e0b; color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #1a1a2e; color: #e0e0e0; }
+    .container { background: #16213e; }
+    h1, h2 { color: #e0e0e0; }
+    .subtitle { color: #a0a0b0; }
+    .feature-grid .feature { background: #1a1a2e; }
+    .feature h3 { color: #e0e0e0; }
+    .feature p { color: #a0a0b0; }
+    table { border-color: #333; }
+    th { background: #1a1a2e; color: #e0e0e0; border-color: #333; }
+    td { border-color: #333; color: #ccc; }
+    tr:nth-child(even) td { background: #1a1a2e; }
+    .btn-primary { background: #4f46e5; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-star { background: #2a2a4a; color: #e0e0e0; border-color: #444; }
+    .btn-star:hover { background: #333; }
+    .quick-start { background: #1a1a2e; border-color: #333; }
+    .quick-start li { color: #ccc; }
+    .footer { color: #666; }
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">&#128194;</div>
+    <h1>Tab Session Manager</h1>
+    <p>Thanks for installing! Save, restore, and organize your browser tab sessions effortlessly.</p>
+  </div>
+  <div class="container">
+    <div class="section">
+      <h2>&#9889; Key Features</h2>
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">&#128190;</div>
+          <div>
+            <h3>Save &amp; Restore Sessions</h3>
+            <p>Save all open tabs as a named session and restore them anytime with one click.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128193;</div>
+          <div>
+            <h3>Tab Group Support</h3>
+            <p>Preserves Chrome tab groups with their names and colors when saving sessions.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9200;</div>
+          <div>
+            <h3>Auto-Save</h3>
+            <p>Automatically save your current tabs at regular intervals so you never lose your work.</p>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#9998;</div>
+          <div>
+            <h3>Inline Rename</h3>
+            <p>Quickly rename saved sessions to keep your session list organized.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>&#128640; Quick Start</h2>
+      <ol class="steps">
+        <li>
+          <div>
+            <strong>Save your current session</strong>
+            <span>Click the extension icon and hit "Save Session" to capture all open tabs.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Close tabs without worry</strong>
+            <span>Close your browser or tabs freely -- your session is safely stored.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Restore anytime</strong>
+            <span>Open the popup, find your saved session, and click restore to bring all tabs back.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2>&#11088; Free vs PRO</h2>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Free</th><th>PRO</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Save up to 5 sessions</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+          <tr><td>Restore sessions</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+          <tr><td>Inline rename</td><td class="check">&#10003;</td><td class="check">&#10003;</td></tr>
+          <tr><td>Unlimited sessions</td><td class="cross">&#10007;</td><td class="check">&#10003;</td></tr>
+          <tr><td>Auto-save</td><td class="cross">&#10007;</td><td class="check">&#10003;</td></tr>
+          <tr><td>Tab group preservation</td><td class="cross">&#10007;</td><td class="check">&#10003;</td></tr>
+        </tbody>
+      </table>
+      <div style="text-align:center;margin:18px 0 8px;">
+        <a href="#" id="upgrade-btn-welcome" class="btn-primary" style="display:inline-block;font-size:15px;padding:12px 32px;text-decoration:none;">Unlock PRO — One-Time Payment</a>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="https://chromewebstore.google.com/detail/tab-session-manager/PLACEHOLDER" target="_blank" class="btn btn-star">&#9733; Rate on Chrome Web Store</a>
+      <button class="btn btn-primary" id="get-started">Get Started &#8594;</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('get-started').addEventListener('click', () => {
+      window.close();
+    });
+    // Upgrade button
+    const upgradeBtn = document.getElementById('upgrade-btn-welcome');
+    if (upgradeBtn) {
+      upgradeBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        chrome.runtime.sendMessage({ type: 'open-payment-page' });
+      });
+    }
+  </script>
+</body>
+</html>

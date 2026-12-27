@@ -1,0 +1,89 @@
+/* Text Transformer — Content Script Styles */
+/* Floating toolbar + toast notification */
+
+#tt-floating-toolbar {
+  display: none;
+  position: absolute;
+  z-index: 2147483647;
+  background: #1e1e2e;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 2px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  animation: tt-fade-in 0.15s ease-out;
+}
+
+#tt-floating-toolbar button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #cdd6f4;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.1s;
+}
+
+#tt-floating-toolbar button:hover {
+  background: #45475a;
+  color: #fff;
+}
+
+#tt-floating-toolbar button.tt-more {
+  color: #89b4fa;
+  border-left: 1px solid #333;
+  margin-left: 2px;
+  padding-left: 10px;
+}
+
+#tt-floating-toolbar button.tt-more:hover {
+  color: #b4d0fb;
+  background: #45475a;
+}
+
+/* Arrow pointer */
+#tt-floating-toolbar::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 6px;
+  background: #1e1e2e;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Toast */
+#tt-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #1e1e2e;
+  color: #cdd6f4;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  z-index: 2147483647;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+#tt-toast.tt-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes tt-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

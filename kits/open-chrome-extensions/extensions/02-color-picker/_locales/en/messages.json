@@ -1,0 +1,8 @@
+{
+  "appName": {
+    "message": "Color Picker Eyedropper & Palette Creator"
+  },
+  "appDescription": {
+    "message": "Pick colors from any page with eyedropper. Get hex, RGB, HSL codes. Generate palettes, check WCAG contrast. Tailwind CSS matching."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "generated_utc": "2026-12-27T18:31:22.027585+00:00",
+  "owner": "ThatAITechGuy",
+  "repository": "ThatAITechGuy/open-generalized-kits",
+  "items_count": 4,
+  "connections_count": 6,
+  "shards": [
+    {
+      "file": "graph/items.jsonl",
+      "count": 4,
+      "sha256": "87f0a34bc6d02f7a4e53996d6fcd1377bed0b81bccf3d60f4c7c1a415d2bd922",
+      "raw_url": "https://raw.githubusercontent.com/ThatAITechGuy/open-generalized-kits/main/graph/items.jsonl"
+    }
+  ]
+}

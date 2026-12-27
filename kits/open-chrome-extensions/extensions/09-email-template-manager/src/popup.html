@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Template Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Email Templates</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="templates">Templates</button>
+        <button class="tab" data-tab="create">Create</button>
+        <button class="tab" data-tab="variables">Variables</button>
+      </div>
+    </header>
+
+    <!-- ===== TEMPLATES TAB ===== -->
+    <div id="tab-templates" class="tab-content active">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search templates..." spellcheck="false" autofocus>
+        <select id="category-filter">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div id="templates-list" class="templates-list">
+        <div class="empty-state">No templates yet. Create one to get started!</div>
+      </div>
+    </div>
+
+    <!-- ===== CREATE TAB ===== -->
+    <div id="tab-create" class="tab-content">
+      <div class="create-form">
+        <div class="form-group">
+          <label for="tpl-name">Template name</label>
+          <input type="text" id="tpl-name" placeholder="e.g. Follow-up Email" spellcheck="false">
+        </div>
+        <div class="form-group">
+          <label for="tpl-category">Category</label>
+          <div class="category-row">
+            <select id="tpl-category">
+              <option value="">Uncategorized</option>
+              <option value="Sales">Sales</option>
+              <option value="Support">Support</option>
+              <option value="Recruiting">Recruiting</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Introduction">Introduction</option>
+            </select>
+            <input type="text" id="custom-category" placeholder="Or type new..." spellcheck="false">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="tpl-body">Template body <span class="hint">Use {{variable}} for placeholders</span></label>
+          <textarea id="tpl-body" rows="8" placeholder="Hi {{name}},&#10;&#10;Thanks for reaching out about {{company}}..."></textarea>
+        </div>
+        <div class="form-group variables-detected" id="vars-detected">
+          <label>Variables detected</label>
+          <div id="vars-list-preview" class="vars-preview"></div>
+        </div>
+        <input type="hidden" id="tpl-edit-id" value="">
+        <button id="save-tpl-btn" class="primary-btn">Save Template</button>
+        <button id="cancel-edit-btn" class="text-btn hidden">Cancel Editing</button>
+      </div>
+    </div>
+
+    <!-- ===== VARIABLES TAB ===== -->
+    <div id="tab-variables" class="tab-content">
+      <p class="tab-desc">Define default values for template variables</p>
+      <div class="add-variable-row">
+        <input type="text" id="var-key" placeholder="Variable name (e.g. name)" spellcheck="false">
+        <input type="text" id="var-value" placeholder="Default value (e.g. John)" spellcheck="false">
+        <button id="add-var-btn" class="small-btn">Add</button>
+      </div>
+      <div id="variables-list" class="variables-list">
+        <div class="empty-state">No variables defined yet</div>
+      </div>
+    </div>
+
+    <!-- Upgrade Banner -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock unlimited templates, variables, and categories for <strong>$3.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Text Transformer</span>
+        <span class="more-desc">30+ text transforms in one click</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Quick Notes</span>
+        <span class="more-desc">Sticky notes for any website</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

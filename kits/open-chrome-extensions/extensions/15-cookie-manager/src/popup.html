@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie & Storage Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Cookie Manager</h1>
+      <button id="dark-toggle" class="dark-toggle" title="Toggle dark mode">&#9789;</button>
+      <div class="tabs">
+        <button class="tab active" data-tab="cookies">Cookies</button>
+        <button class="tab" data-tab="storage">Storage</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- ===== COOKIES TAB ===== -->
+    <div id="tab-cookies" class="tab-content active">
+      <div class="domain-bar">
+        <span id="current-domain" class="domain-label">Loading...</span>
+        <span id="cookie-count" class="count-badge">0</span>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="cookie-search" placeholder="Search cookies..." class="search-input">
+      </div>
+
+      <div class="action-bar">
+        <button id="refresh-cookies-btn" class="action-btn">Refresh</button>
+        <button id="delete-all-cookies-btn" class="action-btn danger">Delete All for This Site</button>
+        <button id="export-cookies-btn" class="action-btn">Export</button>
+      </div>
+
+      <div id="cookies-list" class="items-list">
+        <div class="items-empty">Loading cookies...</div>
+      </div>
+    </div>
+
+    <!-- ===== STORAGE TAB ===== -->
+    <div id="tab-storage" class="tab-content">
+      <div class="domain-bar">
+        <span id="storage-domain" class="domain-label">Loading...</span>
+      </div>
+
+      <div class="search-bar">
+        <input type="text" id="storage-search" placeholder="Search storage keys..." class="search-input">
+      </div>
+
+      <!-- localStorage Section -->
+      <div class="storage-section">
+        <div class="storage-section-header">
+          <h3>localStorage <span id="local-count" class="count-badge">0</span></h3>
+          <button id="add-local-btn" class="add-btn">+ Add Key</button>
+        </div>
+        <div id="local-storage-list" class="items-list">
+          <div class="items-empty">No localStorage items</div>
+        </div>
+      </div>
+
+      <!-- sessionStorage Section -->
+      <div class="storage-section">
+        <div class="storage-section-header">
+          <h3>sessionStorage <span id="session-count" class="count-badge">0</span></h3>
+          <button id="add-session-btn" class="add-btn">+ Add Key</button>
+        </div>
+        <div id="session-storage-list" class="items-list">
+          <div class="items-empty">No sessionStorage items</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div id="tab-settings" class="tab-content">
+      <h3>Preferences</h3>
+
+      <div class="setting-row">
+        <label for="auto-refresh">Auto-refresh on open</label>
+        <input type="checkbox" id="auto-refresh">
+      </div>
+
+      <div class="setting-row">
+        <label for="show-expired">Show expired cookies</label>
+        <input type="checkbox" id="show-expired">
+      </div>
+
+      <h3>About</h3>
+      <p class="about-text">Cookie & Storage Manager v1.0.0 — View, edit, and delete cookies, localStorage, and sessionStorage for any site.</p>
+    </div>
+
+    <!-- ===== ADD STORAGE MODAL ===== -->
+    <div id="add-storage-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="modal-title">Add Key-Value</h3>
+        <input type="text" id="modal-key" placeholder="Key" class="modal-input">
+        <textarea id="modal-value" placeholder="Value" rows="3" class="modal-input"></textarea>
+        <div class="modal-actions">
+          <button id="modal-save" class="primary-btn">Save</button>
+          <button id="modal-cancel" class="cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EDIT COOKIE MODAL ===== -->
+    <div id="edit-cookie-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Edit Cookie Value</h3>
+        <div class="edit-cookie-name" id="edit-cookie-name"></div>
+        <textarea id="edit-cookie-value" placeholder="New value..." rows="3" class="modal-input"></textarea>
+        <div class="modal-actions">
+          <button id="edit-cookie-save" class="primary-btn">Save</button>
+          <button id="edit-cookie-cancel" class="cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock editing, adding keys, export, bulk delete &amp; search for <strong>$2.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">JSON Viewer</span>
+        <span class="more-desc">Auto-format JSON in your browser</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Bookmark Manager</span>
+        <span class="more-desc">Find duplicates, check dead links</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clipboard History</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Clipboard History</h1>
+      <button id="dark-toggle" class="dark-toggle" title="Toggle dark mode">&#9789;</button>
+      <div class="tabs">
+        <button class="tab active" data-tab="history">History</button>
+        <button class="tab" data-tab="pinned">Pinned</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="search-input" placeholder="Search clips..." autocomplete="off" spellcheck="false">
+      <button id="search-clear" class="search-clear hidden" title="Clear search">&times;</button>
+    </div>
+
+    <!-- ===== HISTORY TAB ===== -->
+    <div id="tab-history" class="tab-content active">
+      <div class="clip-list-header">
+        <span id="clip-count" class="clip-count">0 clips</span>
+        <button id="capture-btn" class="capture-btn" title="Capture current clipboard">Capture</button>
+      </div>
+      <div id="clip-list" class="clip-list">
+        <div class="clip-empty">No clipboard history yet. Copy some text to get started.</div>
+      </div>
+    </div>
+
+    <!-- ===== PINNED TAB ===== -->
+    <div id="tab-pinned" class="tab-content">
+      <div id="pinned-list" class="clip-list">
+        <div class="clip-empty">No pinned clips yet. Pin important clips to keep them here.</div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div id="tab-settings" class="tab-content">
+      <div class="settings-group">
+        <label class="settings-label">Max History Entries</label>
+        <div class="settings-row">
+          <input type="range" id="max-entries-slider" min="10" max="200" step="10" value="20">
+          <span id="max-entries-value" class="settings-value">20</span>
+        </div>
+        <p class="settings-hint">Free: up to 20 | Pro: up to 200</p>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">Auto-Clear After (days)</label>
+        <div class="settings-row">
+          <input type="range" id="auto-clear-slider" min="0" max="90" step="1" value="0">
+          <span id="auto-clear-value" class="settings-value">Never</span>
+        </div>
+        <p class="settings-hint">0 = never. Pinned clips are never auto-cleared. <span class="premium-badge">PRO</span></p>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">Danger Zone</label>
+        <div class="settings-actions">
+          <button id="clear-unpinned-btn" class="danger-btn">Clear Unpinned Clips</button>
+          <button id="clear-all-btn" class="danger-btn danger-btn-all">Clear All Clips</button>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <label class="settings-label">About</label>
+        <p class="settings-hint">Clipboard History Manager v1.0.0</p>
+        <p class="settings-hint">Clips are stored locally and never leave your browser.</p>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock 200 clips, search, pins, and auto-clear for <strong>$2.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Text Transformer</span>
+        <span class="more-desc">30+ text transforms in one click</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Quick Notes</span>
+        <span class="more-desc">Sticky notes for any website</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Site Blocked — Focus Timer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4338ca 100%);
+      color: #fff;
+      text-align: center;
+    }
+    .container { max-width: 400px; padding: 40px; }
+    .icon { font-size: 64px; margin-bottom: 20px; }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    p { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 24px; }
+    .timer { font-size: 48px; font-weight: 700; font-family: "SF Mono", monospace; margin-bottom: 24px; }
+    .quote { font-style: italic; font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">&#128170;</div>
+    <h1>Stay Focused!</h1>
+    <p>This site is blocked during your focus session.<br>Keep going — you're doing great.</p>
+    <div class="timer" id="timer">--:--</div>
+    <p class="quote">"The secret of getting ahead is getting started." — Mark Twain</p>
+  </div>
+  <script>
+    async function updateTimer() {
+      try {
+        const { endTime } = await chrome.storage.session.get("endTime");
+        if (!endTime) { document.getElementById("timer").textContent = "Done!"; return; }
+        const remaining = Math.max(0, endTime - Date.now());
+        const min = Math.floor(remaining / 60000);
+        const sec = Math.floor((remaining % 60000) / 1000);
+        document.getElementById("timer").textContent =
+          `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+        if (remaining > 0) setTimeout(updateTimer, 1000);
+        else document.getElementById("timer").textContent = "Done!";
+      } catch {
+        document.getElementById("timer").textContent = "--:--";
+      }
+    }
+    updateTimer();
+  </script>
+</body>
+</html>

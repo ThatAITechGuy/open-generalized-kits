@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Reader Mode - Clean Reading View for Web",
+    "description": "The name of the extension"
+  },
+  "extDescription": {
+    "message": "Reader view that strips ads, popups, and clutter from articles. Customize fonts, themes, and spacing. Distraction-free reading mode.",
+    "description": "The description of the extension"
+  }
+}

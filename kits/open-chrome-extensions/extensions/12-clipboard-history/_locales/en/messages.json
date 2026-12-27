@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Clipboard History - Copy Paste Manager",
+    "description": "The name of the extension"
+  },
+  "appDescription": {
+    "message": "Save clipboard history automatically. Search, pin, and organize copied text. Paste from history with a shortcut. Never lose a copy.",
+    "description": "The description of the extension"
+  }
+}

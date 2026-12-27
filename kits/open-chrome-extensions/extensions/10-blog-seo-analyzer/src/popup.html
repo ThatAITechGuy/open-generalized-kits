@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog SEO Analyzer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>SEO Analyzer</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="analysis">Analysis</button>
+        <button class="tab" data-tab="history">History</button>
+      </div>
+    </header>
+
+    <!-- ===== ANALYSIS TAB ===== -->
+    <div id="tab-analysis" class="tab-content active">
+      <button id="analyze-btn" class="analyze-btn">Analyze This Page</button>
+
+      <!-- Loading State -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <span>Analyzing page...</span>
+      </div>
+
+      <!-- Empty State (before analysis) -->
+      <div id="empty-state" class="empty-state">
+        Click the button above to analyze the current page for SEO issues.
+      </div>
+
+      <!-- Results -->
+      <div id="results" class="results hidden">
+        <!-- Score Display -->
+        <div class="score-section">
+          <div class="score-ring" id="score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle class="score-bg" cx="60" cy="60" r="52" />
+              <circle class="score-fill" id="score-circle" cx="60" cy="60" r="52" />
+            </svg>
+            <div class="score-value" id="score-value">0</div>
+          </div>
+          <div class="score-meta">
+            <div class="score-label" id="score-label">SEO Score</div>
+            <div class="page-info" id="page-info"></div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats" id="quick-stats">
+          <div class="stat-pill" id="stat-words">-- words</div>
+          <div class="stat-pill" id="stat-read-time">-- min read</div>
+          <div class="stat-pill" id="stat-checks">--/-- passed</div>
+        </div>
+
+        <!-- Checks Breakdown -->
+        <div class="checks-list" id="checks-list">
+          <!-- Check items injected by JS -->
+        </div>
+
+        <!-- Export Button -->
+        <div class="export-row">
+          <button id="export-btn" class="action-btn premium-feature">Export Report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== HISTORY TAB ===== -->
+    <div id="tab-history" class="tab-content">
+      <div class="history-header">
+        <p class="tab-desc">Recent analyses</p>
+        <button id="clear-history-btn" class="text-btn">Clear All</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="empty-state">No analyses yet</div>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock full SEO analysis, readability scores, and export for <strong>$3.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Page Change Monitor</span>
+        <span class="more-desc">Get alerts when webpages change</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Email Template Manager</span>
+        <span class="more-desc">Email templates for Gmail & Outlook</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

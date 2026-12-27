@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSON Viewer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>{ } JSON Viewer</h1>
+      <button id="dark-toggle" class="dark-toggle" title="Toggle dark mode">&#9789;</button>
+      <div class="tabs">
+        <button class="tab active" data-tab="format">Format</button>
+        <button class="tab" data-tab="settings">Settings</button>
+      </div>
+    </header>
+
+    <!-- ===== FORMAT TAB ===== -->
+    <div id="tab-format" class="tab-content active">
+      <textarea id="json-input" placeholder="Paste JSON here..." rows="6" spellcheck="false"></textarea>
+
+      <div class="actions">
+        <button id="format-btn" class="primary">Format</button>
+        <button id="minify-btn">Minify</button>
+        <button id="clear-btn">Clear</button>
+      </div>
+
+      <div id="error-msg" class="error-msg hidden"></div>
+
+      <div id="output-wrap" class="output-wrap hidden">
+        <div class="output-header">
+          <span id="output-stats" class="output-stats"></span>
+          <button id="copy-output-btn" class="copy-btn">Copy</button>
+        </div>
+        <pre id="json-output" class="json-output"></pre>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div id="tab-settings" class="tab-content">
+      <div class="setting-group">
+        <label class="setting-label">Default Theme</label>
+        <select id="setting-theme" class="setting-input">
+          <option value="light">Light</option>
+          <option value="dark">Dark (PRO)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Default Expand Depth</label>
+        <select id="setting-depth" class="setting-input">
+          <option value="1">1 level</option>
+          <option value="2">2 levels</option>
+          <option value="3">3 levels</option>
+          <option value="4">4 levels (PRO)</option>
+          <option value="5">5 levels (PRO)</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Font Size</label>
+        <select id="setting-fontsize" class="setting-input">
+          <option value="11">11px</option>
+          <option value="12">12px</option>
+          <option value="13">13px</option>
+          <option value="14">14px</option>
+          <option value="15">15px</option>
+        </select>
+      </div>
+
+      <div class="setting-group">
+        <label class="setting-label">Auto-Detect JSON Pages</label>
+        <div class="toggle-wrap">
+          <input type="checkbox" id="setting-autodetect" checked />
+          <label for="setting-autodetect" class="toggle-label">Automatically format raw JSON pages</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="save-settings-btn" class="primary">Save Settings</button>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock search, copy paths, dark theme, custom depth, and paste-to-format for <strong>$2.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Text Transformer</span>
+        <span class="more-desc">30+ text transforms in one click</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Cookie Manager</span>
+        <span class="more-desc">View & edit cookies and storage</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

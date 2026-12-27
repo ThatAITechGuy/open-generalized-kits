@@ -1,0 +1,470 @@
+/* JSON Viewer & Formatter — Content Script Styles */
+/* Full tree view styling, syntax highlighting, themes */
+
+/* ========== Reset for JSON viewer page ========== */
+
+[data-jv-theme] body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ========== Container ========== */
+
+#jv-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== Light Theme (default) ========== */
+
+[data-jv-theme="light"] #jv-container {
+  background: #ffffff;
+  color: #1a1a2e;
+}
+
+[data-jv-theme="light"] #jv-toolbar {
+  background: #f8f9fa;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+[data-jv-theme="light"] #jv-footer {
+  background: #f8f9fa;
+  border-top: 1px solid #e5e7eb;
+  color: #6b7280;
+}
+
+[data-jv-theme="light"] .jv-key { color: #881391; }
+[data-jv-theme="light"] .jv-colon { color: #555; }
+[data-jv-theme="light"] .jv-type-string { color: #0b7a32; }
+[data-jv-theme="light"] .jv-type-number { color: #1a56db; }
+[data-jv-theme="light"] .jv-type-boolean { color: #d97706; }
+[data-jv-theme="light"] .jv-type-null { color: #9ca3af; }
+[data-jv-theme="light"] .jv-bracket { color: #374151; }
+[data-jv-theme="light"] .jv-count { color: #9ca3af; }
+[data-jv-theme="light"] .jv-ellipsis { color: #9ca3af; }
+[data-jv-theme="light"] .jv-ln { color: #c4c4c4; }
+[data-jv-theme="light"] #jv-line-numbers { background: #f8f9fa; border-right: 1px solid #e5e7eb; }
+[data-jv-theme="light"] .jv-row:hover { background: #f3f4ff; }
+[data-jv-theme="light"] #jv-raw-pre { background: #f8f9fa; color: #1a1a2e; }
+[data-jv-theme="light"] .jv-highlight { background: #fef08a; color: #1a1a2e; border-radius: 2px; }
+[data-jv-theme="light"] .jv-btn { background: #fff; border-color: #d1d5db; color: #374151; }
+[data-jv-theme="light"] .jv-btn:hover { background: #f3f4f6; border-color: #9ca3af; }
+[data-jv-theme="light"] .jv-btn-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+[data-jv-theme="light"] .jv-btn-primary:hover { background: #4338ca; }
+[data-jv-theme="light"] #jv-search { background: #fff; border-color: #d1d5db; color: #374151; }
+[data-jv-theme="light"] #jv-search:focus { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,0.12); }
+[data-jv-theme="light"] .jv-toggle::before { border-color: #9ca3af; }
+
+/* ========== Dark Theme ========== */
+
+[data-jv-theme="dark"] #jv-container {
+  background: #1e1e2e;
+  color: #cdd6f4;
+}
+
+[data-jv-theme="dark"] #jv-toolbar {
+  background: #181825;
+  border-bottom: 1px solid #313244;
+}
+
+[data-jv-theme="dark"] #jv-footer {
+  background: #181825;
+  border-top: 1px solid #313244;
+  color: #6c7086;
+}
+
+[data-jv-theme="dark"] .jv-key { color: #cba6f7; }
+[data-jv-theme="dark"] .jv-colon { color: #a6adc8; }
+[data-jv-theme="dark"] .jv-type-string { color: #a6e3a1; }
+[data-jv-theme="dark"] .jv-type-number { color: #89b4fa; }
+[data-jv-theme="dark"] .jv-type-boolean { color: #fab387; }
+[data-jv-theme="dark"] .jv-type-null { color: #585b70; }
+[data-jv-theme="dark"] .jv-bracket { color: #cdd6f4; }
+[data-jv-theme="dark"] .jv-count { color: #585b70; }
+[data-jv-theme="dark"] .jv-ellipsis { color: #585b70; }
+[data-jv-theme="dark"] .jv-ln { color: #45475a; }
+[data-jv-theme="dark"] #jv-line-numbers { background: #181825; border-right: 1px solid #313244; }
+[data-jv-theme="dark"] .jv-row:hover { background: #262637; }
+[data-jv-theme="dark"] #jv-raw-pre { background: #181825; color: #cdd6f4; }
+[data-jv-theme="dark"] .jv-highlight { background: #f9e2af; color: #1e1e2e; border-radius: 2px; }
+[data-jv-theme="dark"] .jv-btn { background: #313244; border-color: #45475a; color: #cdd6f4; }
+[data-jv-theme="dark"] .jv-btn:hover { background: #45475a; border-color: #585b70; }
+[data-jv-theme="dark"] .jv-btn-primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+[data-jv-theme="dark"] .jv-btn-primary:hover { background: #4338ca; }
+[data-jv-theme="dark"] #jv-search { background: #313244; border-color: #45475a; color: #cdd6f4; }
+[data-jv-theme="dark"] #jv-search:focus { border-color: #4f46e5; box-shadow: 0 0 0 2px rgba(79,70,229,0.25); }
+[data-jv-theme="dark"] .jv-toggle::before { border-color: #6c7086; }
+
+/* ========== Toolbar ========== */
+
+#jv-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.jv-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.jv-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.jv-logo {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  letter-spacing: -0.3px;
+}
+
+/* ========== Search ========== */
+
+.jv-search-wrap {
+  position: relative;
+  flex: 1;
+  max-width: 360px;
+  min-width: 160px;
+}
+
+.jv-search-wrap.jv-locked {
+  opacity: 0.6;
+}
+
+#jv-search {
+  width: 100%;
+  padding: 6px 70px 6px 10px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 12px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.jv-search-count {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.jv-lock-badge {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 9px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 1px 6px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+/* ========== Buttons ========== */
+
+.jv-btn {
+  padding: 5px 12px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+/* ========== Content Area ========== */
+
+#jv-content {
+  flex: 1;
+  overflow: auto;
+}
+
+.jv-view { display: none; }
+.jv-view.active { display: block; }
+
+/* ========== Tree Wrap ========== */
+
+#jv-tree-wrap {
+  display: flex;
+  font-family: "SF Mono", "Fira Code", "Consolas", "Monaco", "Menlo", monospace;
+  line-height: 1.7;
+  min-height: 100%;
+}
+
+/* ========== Line Numbers ========== */
+
+#jv-line-numbers {
+  flex-shrink: 0;
+  padding: 8px 0;
+  text-align: right;
+  user-select: none;
+  min-width: 44px;
+  position: sticky;
+  left: 0;
+  z-index: 10;
+}
+
+.jv-ln {
+  padding: 0 10px 0 8px;
+  font-size: 11px;
+  line-height: 1.7;
+  height: 1.7em;
+}
+
+/* ========== Tree ========== */
+
+#jv-tree {
+  flex: 1;
+  padding: 8px 16px 8px 0;
+  overflow-x: auto;
+}
+
+/* ========== Row ========== */
+
+.jv-row {
+  white-space: nowrap;
+  border-radius: 3px;
+  transition: background 0.1s;
+  line-height: 1.7;
+  cursor: default;
+}
+
+/* ========== Node ========== */
+
+.jv-node {
+  /* wrapper for expandable nodes */
+}
+
+/* ========== Toggle Arrow ========== */
+
+.jv-toggle {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  vertical-align: middle;
+  position: relative;
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.jv-toggle::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 5px 0 5px 6px;
+  border-color: transparent transparent transparent currentColor;
+  transition: transform 0.15s ease;
+}
+
+.jv-toggle.jv-open::before {
+  transform: rotate(90deg);
+  transform-origin: 3px 5px;
+}
+
+/* ========== Key ========== */
+
+.jv-key {
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.1s;
+}
+
+.jv-key:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+
+/* ========== Colon ========== */
+
+.jv-colon {
+  margin: 0 2px;
+}
+
+/* ========== Value ========== */
+
+.jv-value {
+  cursor: pointer;
+  transition: opacity 0.1s;
+}
+
+.jv-value:hover {
+  opacity: 0.7;
+}
+
+.jv-type-string {
+  word-break: break-all;
+  white-space: pre-wrap;
+}
+
+/* ========== Bracket ========== */
+
+.jv-bracket {
+  font-weight: 600;
+}
+
+/* ========== Count & Ellipsis (collapsed) ========== */
+
+.jv-count {
+  font-size: 0.85em;
+  font-style: italic;
+  margin-left: 6px;
+}
+
+.jv-ellipsis {
+  margin-left: 2px;
+  letter-spacing: 1px;
+}
+
+.jv-bracket-close-inline {
+  margin-left: 2px;
+}
+
+/* ========== Collapsed Children ========== */
+
+.jv-children.jv-collapsed {
+  display: none;
+}
+
+.jv-children {
+  /* expand animation */
+}
+
+/* ========== Closing Row ========== */
+
+.jv-closing-row {
+  /* styling for closing bracket rows */
+}
+
+/* ========== Raw View ========== */
+
+#jv-raw-pre {
+  margin: 0;
+  padding: 16px 24px;
+  font-family: "SF Mono", "Fira Code", "Consolas", "Monaco", "Menlo", monospace;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+/* ========== Footer ========== */
+
+#jv-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 8px 16px;
+  font-size: 11px;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+}
+
+#jv-footer strong {
+  font-weight: 700;
+}
+
+/* ========== Toast ========== */
+
+.jv-toast {
+  position: fixed;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1e1e2e;
+  color: #fff;
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 10000;
+  white-space: nowrap;
+}
+
+.jv-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+[data-jv-theme="dark"] .jv-toast {
+  background: #cdd6f4;
+  color: #1e1e2e;
+}
+
+/* ========== Scrollbar ========== */
+
+[data-jv-theme="light"] #jv-content::-webkit-scrollbar,
+[data-jv-theme="light"] #jv-tree::-webkit-scrollbar { width: 8px; height: 8px; }
+[data-jv-theme="light"] #jv-content::-webkit-scrollbar-track,
+[data-jv-theme="light"] #jv-tree::-webkit-scrollbar-track { background: transparent; }
+[data-jv-theme="light"] #jv-content::-webkit-scrollbar-thumb,
+[data-jv-theme="light"] #jv-tree::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+[data-jv-theme="light"] #jv-content::-webkit-scrollbar-thumb:hover,
+[data-jv-theme="light"] #jv-tree::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+[data-jv-theme="dark"] #jv-content::-webkit-scrollbar,
+[data-jv-theme="dark"] #jv-tree::-webkit-scrollbar { width: 8px; height: 8px; }
+[data-jv-theme="dark"] #jv-content::-webkit-scrollbar-track,
+[data-jv-theme="dark"] #jv-tree::-webkit-scrollbar-track { background: transparent; }
+[data-jv-theme="dark"] #jv-content::-webkit-scrollbar-thumb,
+[data-jv-theme="dark"] #jv-tree::-webkit-scrollbar-thumb { background: #45475a; border-radius: 4px; }
+[data-jv-theme="dark"] #jv-content::-webkit-scrollbar-thumb:hover,
+[data-jv-theme="dark"] #jv-tree::-webkit-scrollbar-thumb:hover { background: #585b70; }
+
+/* ========== Responsive ========== */
+
+@media (max-width: 640px) {
+  #jv-toolbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .jv-toolbar-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .jv-search-wrap {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .jv-toolbar-right {
+    flex-wrap: wrap;
+  }
+}

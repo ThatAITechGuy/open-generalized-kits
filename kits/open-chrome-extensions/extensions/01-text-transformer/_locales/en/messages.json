@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Text Case Converter & Formatter Tool",
+    "description": "The name of the extension"
+  },
+  "appDescription": {
+    "message": "Convert text case instantly: UPPERCASE, lowercase, Title Case, camelCase, snake_case, and 30+ transforms. Right-click or shortcut.",
+    "description": "The description of the extension"
+  }
+}

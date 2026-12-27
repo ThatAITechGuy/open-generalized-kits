@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screenshot & Annotation</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Screenshot</h1>
+      <span class="shortcut-hint">Ctrl+Shift+X</span>
+    </header>
+
+    <!-- ===== CAPTURE BUTTONS ===== -->
+    <div class="capture-actions">
+      <button id="capture-visible-btn" class="capture-btn primary">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="8" cy="8" r="2" fill="currentColor"/>
+        </svg>
+        Capture Visible Area
+      </button>
+      <div class="capture-row">
+        <button id="capture-full-btn" class="capture-btn secondary">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="3" y="1" width="10" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="6" y1="4" x2="10" y2="4" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="6" y1="7" x2="10" y2="7" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="6" y1="10" x2="10" y2="10" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          Full Page
+          <span class="pro-badge">PRO</span>
+        </button>
+        <button id="capture-area-btn" class="capture-btn secondary">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M2 5V3a1 1 0 011-1h2M11 2h2a1 1 0 011 1v2M14 11v2a1 1 0 01-1 1h-2M5 14H3a1 1 0 01-1-1v-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Select Area
+          <span class="pro-badge">PRO</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== STATUS MESSAGE ===== -->
+    <div id="status-msg" class="status-msg hidden"></div>
+
+    <!-- ===== RECENT CAPTURES ===== -->
+    <div class="recent-section">
+      <div class="recent-header">
+        <span class="section-label">Recent Captures</span>
+        <button id="clear-all-btn" class="text-btn hidden">Clear All</button>
+      </div>
+      <div id="captures-grid" class="captures-grid">
+        <div class="empty-state">No captures yet. Click the button above!</div>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock full page capture, area select, and annotation editor for <strong>$4.99</strong> (one-time)</p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Color Picker</span>
+        <span class="more-desc">Pick colors, build palettes, check contrast</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Blog SEO Analyzer</span>
+        <span class="more-desc">SEO scores for your blog posts</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

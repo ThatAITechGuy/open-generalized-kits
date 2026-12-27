@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Text Transformer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Text Transformer</h1>
+      <div class="tabs">
+        <button class="tab active" data-tab="transform">Transform</button>
+        <button class="tab" data-tab="chain">Chain</button>
+        <button class="tab" data-tab="history">History</button>
+      </div>
+    </header>
+
+    <!-- ===== TRANSFORM TAB ===== -->
+    <div id="tab-transform" class="tab-content active">
+      <textarea id="input" placeholder="Paste or type text here..." rows="4" spellcheck="false"></textarea>
+
+      <!-- Live preview grid -->
+      <div id="live-preview" class="live-preview hidden">
+        <h3>Live Preview</h3>
+        <div id="preview-grid" class="preview-grid"></div>
+      </div>
+
+      <!-- Transform buttons (shown when no input for live preview) -->
+      <div id="transform-buttons" class="transform-grid">
+        <h3>Case</h3>
+        <div class="btn-group" data-group="case"></div>
+
+        <h3>Text Operations</h3>
+        <div class="btn-group" data-group="text"></div>
+
+        <h3>Encode / Decode</h3>
+        <div class="btn-group" data-group="encode"></div>
+
+        <h3>JSON</h3>
+        <div class="btn-group" data-group="json"></div>
+
+        <h3>Extract</h3>
+        <div class="btn-group" data-group="extract"></div>
+
+        <h3>Hash</h3>
+        <div class="btn-group" data-group="hash"></div>
+      </div>
+
+      <textarea id="output" placeholder="Result appears here..." rows="4" readonly spellcheck="false"></textarea>
+
+      <div class="output-stats" id="output-stats"></div>
+
+      <div class="actions">
+        <button id="copy-btn" class="primary">Copy Result</button>
+        <button id="swap-btn">Swap</button>
+        <button id="clear-btn">Clear</button>
+      </div>
+    </div>
+
+    <!-- ===== CHAIN TAB ===== -->
+    <div id="tab-chain" class="tab-content">
+      <p class="tab-desc">Stack transforms in sequence. The output of each step feeds into the next.</p>
+
+      <textarea id="chain-input" placeholder="Paste input text..." rows="3" spellcheck="false"></textarea>
+
+      <div class="chain-builder">
+        <div id="chain-steps" class="chain-steps">
+          <div class="chain-empty">Click transforms below to build a chain</div>
+        </div>
+        <button id="chain-clear" class="chain-clear-btn">Clear Chain</button>
+      </div>
+
+      <div class="chain-picker">
+        <select id="chain-add-select">
+          <option value="">+ Add transform...</option>
+        </select>
+      </div>
+
+      <textarea id="chain-output" placeholder="Chain result..." rows="3" readonly spellcheck="false"></textarea>
+
+      <div class="actions">
+        <button id="chain-run-btn" class="primary">Run Chain</button>
+        <button id="chain-copy-btn">Copy Result</button>
+      </div>
+    </div>
+
+    <!-- ===== HISTORY TAB ===== -->
+    <div id="tab-history" class="tab-content">
+      <div class="history-header">
+        <p class="tab-desc">Recent transforms</p>
+        <button id="history-clear-btn" class="text-btn">Clear All</button>
+      </div>
+      <div id="history-list" class="history-list">
+        <div class="history-empty">No transforms yet</div>
+      </div>
+    </div>
+
+    <!-- ===== UPGRADE BANNER ===== -->
+    <div id="upgrade-banner" class="upgrade-banner hidden">
+      <p>Unlock all 30+ transforms, chaining, and regex for <strong>$2.99</strong></p>
+      <button id="upgrade-btn">Upgrade (one-time)</button>
+    </div>
+
+    <!-- ===== MORE EXTENSIONS ===== -->
+    <div class="more-extensions">
+      <div class="more-header">More from us</div>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">Color Picker</span>
+        <span class="more-desc">Pick colors, build palettes, check contrast</span>
+      </a>
+      <a href="https://chromewebstore.google.com/detail/PLACEHOLDER" target="_blank" class="more-item">
+        <span class="more-name">JSON Viewer</span>
+        <span class="more-desc">Auto-format JSON in your browser</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Review Prompt Bar -->
+  <div id="review-bar" class="review-bar hidden">
+    <span class="review-bar__text">Enjoying this extension? A quick rating helps a lot.</span>
+    <div class="review-bar__actions">
+      <a id="review-bar-rate" class="review-bar__btn review-bar__btn--primary" href="#" target="_blank" rel="noopener">Rate it</a>
+      <button id="review-bar-dismiss" class="review-bar__btn review-bar__btn--secondary">Not now</button>
+    </div>
+  </div>
+
+  <script src="transforms.js"></script>
+  <script src="../ExtPay.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
